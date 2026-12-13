@@ -22,7 +22,7 @@ D = json.loads(subprocess.check_output(['node', '-e', JS, APPHTML]))
 VER = 'Ver-6.1'
 REL = 'v' + '.'.join(map(str, max(tuple(map(int, v.split('.'))) for v in re.findall(r'v(6\.\d+\.\d+)', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'sw.js'), encoding='utf-8').read()))))   # 도구 판 = sw.js 캐시 판(2026-11-25 Ver-6.1 표기 통일)
 DATE = '2026-10-15'
-UPD = '2026-11-25'   # Ver-6.1 표기 통일(판 이름 · PDF 이름 · 대상 프로그램 판), 내용 변경 없음
+UPD = '2026-12-13'   # 「계산식 안내」 창 판 표기 정정에 맞춘 그림 갱신, 본문 · 예제 변경 없음 — 직전 개정 2026-11-25
 PDF = '옥내소화전_사용자매뉴얼_Ver-6.1.pdf'
 APP_URL = 'https://manminkim-eng.github.io/fire-hydrant-calc/'
 APP = '옥내소화전 펌프 용량 계산서'
@@ -336,7 +336,8 @@ S.append(f"""<section class="ch" id="ch7"><h2><span class="n">부록</span></h2>
 {BR(T([rrow('예제 A', A), rrow('예제 B', Bx), rrow('예제 C', C)], ['예제', '개수', '토출량(L/min)', '유효수량(m³)', '옥상(m³)', '총 저수량(m³)', 'h₂(m)', '전양정(m)', 'HP'], num_cols=(1, 2, 3, 4, 5, 6, 7, 8)))}
 <h3 id="a3">A3. 버전 변경 내역</h3>
 {K(T([
- [f'Ver-6.1 · {REL} (2026-11-25)', '매뉴얼 판 표기 통일 — Ver-5.1 → Ver-6.1(도구 판 6.1.x와 맞춤) · PDF 이름 「…_Ver-6.1.pdf」 · 대상 프로그램 판 · 작성일 갱신 — 본문 · 계산 · 예제 변경 없음'],
+ [f'Ver-6.1 · {REL} ({UPD})', '「계산식 안내」 창 판 표기 정정 · 그림 3장 갱신'],
+ ['Ver-6.1 · v6.1.4 (2026-11-25)', '매뉴얼 판 표기 통일 — Ver-5.1 → Ver-6.1 · PDF 이름 「…_Ver-6.1.pdf」 — 내용 변경 없음'],
  ['Ver-5.1 · v5.1.12 (2026-11-09)', '「🏢 건물개요」 저장 · 불러오기 — 공사명 · 설계자을(를) 다른 MANMIN 도구와 공유, 파일 내보내기 · 가져오기(공통 원본 MM-PROJECT v1.2, 계산 변경 없음)'],
  [f'Ver-5.1 · v5.1.1 ({DATE})', '압력 판정 표시 — 배관 사용압력 1.2 MPa(NFTC 102 2.3.1.2) · 감압장치 0.7 MPa(2.2.1.3 단서) · 최저층 방수구 높이 입력(계산값 불변)'],
  [f'Ver-5.1 · v5.1.0 ({DATE})', 'NFPC 102 · NFTC 102(제2026-34호) · NFTC 604 원문 대조 근거 정정, 옥상수조 1/3, KS 강관 내경, MANMIN 참고값 표기, 계산 엔진 단일화, 탭 막대 「📘 매뉴얼」 · 사용자 매뉴얼(<a href="#s4-8">4-8</a>)'],

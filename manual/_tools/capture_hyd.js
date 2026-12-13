@@ -18,7 +18,7 @@ const EX={
     segs:[sg({flow:260,dia:65,len:30,e90:3,teeS:4,gate:1,check:1}),sg({flow:130,dia:40,len:15,teeB:1,angle:1})]},
 };
 const FREEZE=`(()=>{const T=new Date(2026,9,15,10,0,0).getTime();const D=Date;class F extends D{constructor(...a){if(a.length)super(...a);else super(T);}static now(){return T;}}window.Date=F;window.alert=()=>{};window.confirm=()=>true;try{localStorage.clear();localStorage.setItem('pwa-dismissed','1');}catch(e){}})()`;
-const HIDE='#toast,.toast,#pwa-banner,#pwa-install-bar,#ios-guide-modal,.pwa-banner{display:none!important}';
+const HIDE='#toast,.toast,#pwa-banner,#pwa-install-bar,#ios-guide-modal,.pwa-banner{display:none!important} .mm-hdr{position:static!important}';
 const HELP=`window.__vis=e=>e&&e.getClientRects().length>0;
 window.__box=t=>{const h=[...document.querySelectorAll('.box-header')].find(x=>x.textContent.includes(t)&&__vis(x));return h?h.parentElement:null;};
 window.__lab=t=>{const l=[...document.querySelectorAll('label')].find(x=>x.textContent.trim().startsWith(t)&&__vis(x));return l?l.parentElement:null;};
