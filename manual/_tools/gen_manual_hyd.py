@@ -67,6 +67,7 @@ EXTRA_CSS = """<style>
 #fig-s13_formula,#fig-s14_formula_src,#fig-s15_formula_head{max-width:560px}
 #fig-s17_a4page{max-width:560px}
 .k1 td:first-child,.k1 th:first-child{white-space:nowrap}
+@media screen and (min-width:1241px){.k1w td:first-child,.k1w th:first-child{white-space:nowrap}}
 @media (max-width:1240px){.eq{white-space:pre-wrap;word-break:keep-all}}
 .eq .c{display:block;margin-top:2px}
 .pair>div{min-width:0}
@@ -84,6 +85,7 @@ EXTRA_CSS = """<style>
 }
 </style>"""
 K = lambda t: '<div class="k1">' + t + '</div>'
+KX = lambda t: '<div class="k1w">' + t + '</div>'   # 첫 칸 한 줄(넓은 화면 1241px 이상만)
 BR = lambda t: '<div class="brk">' + t + '</div>'
 
 TOC = [
@@ -349,11 +351,11 @@ S.append(f"""<section class="ch" id="ch7"><h2><span class="n">부록</span></h2>
 <h3 id="a1">A1. 예제 입력값</h3>
 {BR(K(T([inrow('예제 A', IA), inrow('예제 B', IB), inrow('예제 C', IC)], ['예제', '조건', '배관 구간'])))}
 <h3 id="a2">A2. 예제 결과</h3>
-{BR(T([rrow('예제 A', A), rrow('예제 B', Bx), rrow('예제 C', C)], ['예제', '개수', '토출량(L/min)', '유효수량(m³)', '옥상(m³)', '총 저수량(m³)', 'h₂(m)', '전양정(m)', 'HP'], num_cols=(1, 2, 3, 4, 5, 6, 7, 8)))}
-{BR(T([prow('예제 A', A), prow('예제 B', Bx), prow('예제 C', C)], ['예제', '정격 토출압(MPa)', 'S 사용압력 · 체절(MPa)', '배관 구분', 'T 최저층 노즐(MPa)', '감압 판정'], num_cols=(1, 2, 4)))}
+{BR(KX(T([rrow('예제 A', A), rrow('예제 B', Bx), rrow('예제 C', C)], ['예제', '개수', '토출량(L/min)', '유효수량(m³)', '옥상(m³)', '총 저수량(m³)', 'h₂(m)', '전양정(m)', 'HP'], num_cols=(1, 2, 3, 4, 5, 6, 7, 8))))}
+{BR(KX(T([prow('예제 A', A), prow('예제 B', Bx), prow('예제 C', C)], ['예제', '정격 토출압(MPa)', 'S 사용압력 · 체절(MPa)', '배관 구분', 'T 최저층 노즐(MPa)', '감압 판정'], num_cols=(1, 2, 4))))}
 <h3 id="a3">A3. 버전 변경 내역</h3>
 {K(T([
- [f'Ver-6.1 · {REL} ({UPD})', '배관 사용압력 설명을 앱(v6.1.4 이후)과 같은 체절압력 기준으로 개정 · 그림 15장 갱신 · 계산 변경 없음'],
+ [f'Ver-6.1 · v6.1.11 ({UPD})', '배관 사용압력 설명을 앱(v6.1.4 이후)과 같은 체절압력 기준으로 개정 · 그림 15장 갱신 · 계산 변경 없음'],
  ['Ver-6.1 · v6.1.4 (2026-11-25)', '매뉴얼 판 표기 통일 — Ver-5.1 → Ver-6.1 · PDF 이름 「…_Ver-6.1.pdf」 — 내용 변경 없음'],
  ['Ver-5.1 · v5.1.12 (2026-11-09)', '「🏢 건물개요」 저장 · 불러오기 — 공사명 · 설계자을(를) 다른 MANMIN 도구와 공유, 파일 내보내기 · 가져오기(공통 원본 MM-PROJECT v1.2, 계산 변경 없음)'],
  [f'Ver-5.1 · v5.1.1 ({DATE})', '압력 판정 표시 — 배관 사용압력 1.2 MPa(NFTC 102 2.3.1.2) · 감압장치 0.7 MPa(2.2.1.3 단서) · 최저층 방수구 높이 입력(계산값 불변)'],
