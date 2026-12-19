@@ -32,7 +32,7 @@ window.__run=(k,tab)=>{const e=__EX[k];__mmHyd.setShowFormula(false);__mmHyd.set
 window.__ex=k=>{const e=__EX[k];const c=HYDENG.calc(e.sys,e.segs);const r={};['A','Clpm','D','R','Dt','E','F','G','I','Jraw','J','M','N','O','Pkw','Php','waterTime','maxN','roofEx','Pdis','Pshut','shutUser','hiPress','pipePressOK','hL','Plow','needPRV','hStar','PlowMax'].forEach(x=>r[x]=c[x]);
  r.seg=c.sdets.map(d=>({fric:d.fric,tl:d.tl,hl:d.hl}));r.vel=e.segs.map(s=>calcVelocity(s.flow,s.dia,e.sys.pipeType));return {in:e,R:r};};`;
 const SHOTS=[
- {id:'s01_overview',pre:"__run('A',0)",clip:'viewport',m:[['.tab-bar-wrap','작업 탭 · 매뉴얼'],['.sum-bar','요약 바'],['box:Ⅰ-0','프로젝트 정보'],['box:Ⅰ-1','시스템 파라미터'],['box:Ⅰ-2','배관 구간 입력'],['.formula-fab','계산식 안내']]},
+ {id:'s01_overview',pre:"__run('A',0)",clip:'viewport',m:[['.tab-bar-wrap','작업 탭 · 매뉴얼'],['.sum-bar','요약 바'],['box:Ⅰ-0','프로젝트 정보'],['box:Ⅰ-1','시스템 파라미터'],['box:Ⅰ-2','배관 구간 입력'],['.mm-save-btn','💾 저장 · 불러오기(3-13)'],['.formula-fab','계산식 안내']]},
  {id:'s02_header',clip:'nth:.no-print|0',m:[['nth:.tab-bar-wrap button|0','① 데이터 입력'],['nth:.tab-bar-wrap button|1','② 계산 결과'],['nth:.tab-bar-wrap button|2','③ 계산서 출력'],['.tb-manual','📘 매뉴얼'],['.hdr-right','근거 · 공고 · 시행일']]},
  {id:'s03_project',clip:'box:Ⅰ-0',m:[['lab:공사명','공사명'],['lab:설계자','설계자'],['lab:작성일','작성일']]},
  {id:'s04_params',clip:'box:Ⅰ-1',m:[['lab:건축물 규모','건축물 규모 — 일반 · 고층 · 초고층'],['lab:옥상수조','옥상수조 — 설치 · 면제'],['lab:A. 최대구역','A. 소화전 수'],['lab:F. 실양정','실양정'],['lab:G. 호스 길이','호스 길이'],['lab:G-1. 호스 타입','호스 종류'],['lab:K. 펌프 토출구경','펌프 구경'],['lab:K-1. 펌프 효율','펌프 효율'],['lab:L. 동력 전달방식','전달방식'],['lab:배관 종류','배관 종류(C값)'],['lab:F-1. 최저층','최저층 방수구 높이 — 감압 판정'],['lab:S-1. 펌프 체절압력','펌프 체절압력(선택) — 사용압력 판정']]},
